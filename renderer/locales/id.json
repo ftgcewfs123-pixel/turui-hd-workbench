@@ -1,5 +1,5 @@
 {
-  "TITLE": "Upscayl",
+  "TITLE": "图锐高清工作台",
   "INTRO": "Memperkenalkan Upscayl Cloud!",
   "HEADER": {
     "GITHUB_BUTTON_TITLE": "Beri bintang di GitHub 😁",
@@ -103,7 +103,10 @@
     }
   },
   "APP": {
-    "TITLE": "Upscayl",
+    "TITLE": "图锐高清工作台",
+    "STATUS": {
+      "READY": "Siap"
+    },
     "BATCH_MODE": {
       "TITLE": "Upscayl Massal",
       "DESCRIPTION": "Ini akan memungkinkan Anda untuk Upscayl semua file dalam folder sekaligus"
@@ -168,8 +171,8 @@
       "FROM_TITLE": "Upscayl dari ",
       "TO_TITLE": " ke ",
       "NO_OUTPUT_FOLDER_ALERT": "Silakan pilih folder output terlebih dahulu",
-      "START_BUTTON_TITLE": "Upscayl 🚀",
-      "IN_PROGRESS_BUTTON_TITLE": "Upscayling ⏳"
+      "START_BUTTON_TITLE": "Upscale 🚀",
+      "IN_PROGRESS_BUTTON_TITLE": "Upscaling ⏳"
     },
     "MORE_OPTIONS_DRAWER": {
       "RESET_BUTTON_TITLE": "Reset Gambar",
@@ -273,7 +276,7 @@
     "GET_STARTED_BUTTON_TITLE": "Mulai",
     "SETTINGS_NOTE": "Anda selalu bisa mengubah pengaturan ini nanti.",
     "STEP_1": {
-      "TITLE": "Selamat datang di Upscayl 🎉",
+      "TITLE": "Selamat datang di 图锐高清工作台 🎉",
       "DESCRIPTION": "Mari kita mulai dengan beberapa langkah cepat."
     },
     "STEP_2": {
@@ -281,7 +284,7 @@
       "DESCRIPTION": "Konfigurasikan pengaturan awal Anda."
     },
     "STEP_3": {
-      "TITLE": "Bagaimana cara menggunakan Upscayl? 🚀",
+      "TITLE": "Bagaimana cara menggunakan 图锐高清工作台? 🚀",
       "DESCRIPTION": "Tonton video singkat ini untuk mempelajari fitur baru."
     },
     "STEP_4": {

@@ -1,5 +1,5 @@
 {
-  "TITLE": "Upscayl",
+  "TITLE": "图锐高清工作台",
   "INTRO": "Présentation de Upscayl Cloud !",
   "HEADER": {
     "GITHUB_BUTTON_TITLE": "Étoilez-nous sur GitHub 😁",
@@ -103,7 +103,10 @@
     }
   },
   "APP": {
-    "TITLE": "Upscayl",
+    "TITLE": "图锐高清工作台",
+    "STATUS": {
+      "READY": "Prêt"
+    },
     "BATCH_MODE": {
       "TITLE": "Suréchantillonnage par lot",
       "DESCRIPTION": "Cela vous permettra de suréchantillonner tous les fichiers d'un dossier en une seule fois"
@@ -273,7 +276,7 @@
     "GET_STARTED_BUTTON_TITLE": "Commencer",
     "SETTINGS_NOTE": "Vous pouvez toujours modifier ces paramètres plus tard.",
     "STEP_1": {
-      "TITLE": "Bienvenue sur Upscayl 🎉",
+      "TITLE": "Bienvenue sur 图锐高清工作台 🎉",
       "DESCRIPTION": "Commençons par quelques étapes rapides."
     },
     "STEP_2": {
@@ -281,7 +284,7 @@
       "DESCRIPTION": "Configurez vos paramètres initiaux."
     },
     "STEP_3": {
-      "TITLE": "Comment utiliser Upscayl ? 🚀",
+      "TITLE": "Comment utiliser 图锐高清工作台 ? 🚀",
       "DESCRIPTION": "Regardez cette courte vidéo pour découvrir les nouvelles fonctionnalités."
     },
     "STEP_4": {

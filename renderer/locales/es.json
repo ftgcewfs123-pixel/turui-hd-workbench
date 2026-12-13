@@ -1,5 +1,5 @@
 {
-  "TITLE": "Upscayl",
+  "TITLE": "图锐高清工作台",
   "INTRO": "¡Presentamos Upscayl Cloud!",
   "HEADER": {
     "GITHUB_BUTTON_TITLE": "Danos una estrella en GitHub 😁",
@@ -103,7 +103,10 @@
     }
   },
   "APP": {
-    "TITLE": "Upscayl",
+    "TITLE": "图锐高清工作台",
+    "STATUS": {
+      "READY": "Listo"
+    },
     "BATCH_MODE": {
       "TITLE": "Aumento por lotes",
       "DESCRIPTION": "Esto te permitirá aumentar todas las imágenes en una carpeta a la vez"
@@ -169,7 +172,7 @@
       "FROM_TITLE": "Aumentar desde ",
       "TO_TITLE": " a ",
       "NO_OUTPUT_FOLDER_ALERT": "Por favor, selecciona primero una carpeta de salida",
-      "START_BUTTON_TITLE": "Upscayl 🚀",
+      "START_BUTTON_TITLE": "Upscale 🚀",
       "IN_PROGRESS_BUTTON_TITLE": "Aumentando ⏳"
     },
     "MORE_OPTIONS_DRAWER": {
@@ -274,7 +277,7 @@
     "GET_STARTED_BUTTON_TITLE": "Comenzar",
     "SETTINGS_NOTE": "Siempre puedes cambiar estos ajustes más tarde.",
     "STEP_1": {
-      "TITLE": "Bienvenido a Upscayl 🎉",
+      "TITLE": "Bienvenido a 图锐高清工作台 🎉",
       "DESCRIPTION": "Vamos a empezar con unos pocos pasos rápidos."
     },
     "STEP_2": {
@@ -282,7 +285,7 @@
       "DESCRIPTION": "Configura tus ajustes iniciales."
     },
     "STEP_3": {
-      "TITLE": "¿Cómo uso Upscayl? 🚀",
+      "TITLE": "¿Cómo uso 图锐高清工作台? 🚀",
       "DESCRIPTION": "Mira este breve video para aprender sobre las nuevas características."
     },
     "STEP_4": {

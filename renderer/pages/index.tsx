@@ -8,6 +8,7 @@ import {
   savedOutputPathAtom,
   progressAtom,
   rememberOutputFolderAtom,
+  showSidebarAtom,
   userStatsAtom,
 } from "../atoms/user-settings-atom";
 import useLogger from "../components/hooks/use-logger";
@@ -26,6 +27,7 @@ import useSystemInfo from "@/components/hooks/use-system-info";
 
 const Home = () => {
   const t = useAtomValue(translationAtom);
+  const showSidebar = useAtomValue(showSidebarAtom);
   const logit = useLogger();
   const { toast } = useToast();
   const { systemInfo } = useSystemInfo();
@@ -319,7 +321,7 @@ const Home = () => {
 
   return (
     <div
-      className="flex h-screen w-screen flex-row overflow-hidden bg-base-300"
+      className={`turui-shell${showSidebar ? "" : " is-sidebar-collapsed"}`}
       onPaste={(e) => console.log(e)}
     >
       <Sidebar

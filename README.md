@@ -1,3 +1,16 @@
+# 图锐高清工作台 (TuRui HD Workbench)
+
+This repository is a **modified version** of [Upscayl](https://github.com/upscayl/upscayl) **v2.15.0**.
+
+- Upstream tag: [`v2.15.0`](https://github.com/upscayl/upscayl/releases/tag/v2.15.0)
+- Upstream commit: `4f39acfc6f88260d105920a64deff8431d5e1544`
+- License: GNU Affero General Public License v3.0 (see `LICENSE` and `NOTICE`)
+- Modification scope: UI presentation only (layout, colors, type, icons, and the displayed name). The upscaling engine, models, and backend behavior are unchanged from that commit.
+
+The original Upscayl README follows.
+
+---
+
 <div align="center">
 
   # v2.15-pre-release is out! 🥳 [Download v2.15-pre-release! ⬇️](https://github.com/upscayl/upscayl/releases/tag/v2.15.0-pre-release)

@@ -1,5 +1,5 @@
 {
-  "TITLE": "Upscayl",
+  "TITLE": "图锐高清工作台",
   "INTRO": "Upscayl Cloudを紹介します！",
   "HEADER": {
     "GITHUB_BUTTON_TITLE": "GitHubでスターをつけてください 😁",
@@ -103,7 +103,10 @@
     }
   },
   "APP": {
-    "TITLE": "Upscayl",
+    "TITLE": "图锐高清工作台",
+    "STATUS": {
+      "READY": "準備完了"
+    },
     "BATCH_MODE": {
       "TITLE": "バッチUpscayl",
       "DESCRIPTION": "これにより、フォルダ内のすべてのファイルを一度にUpscaylできます"
@@ -168,7 +171,7 @@
       "FROM_TITLE": "Upscayl元 ",
       "TO_TITLE": " から ",
       "NO_OUTPUT_FOLDER_ALERT": "まず出力フォルダを選択してください",
-      "START_BUTTON_TITLE": "Upscayl 🚀",
+      "START_BUTTON_TITLE": "Upscale 🚀",
       "IN_PROGRESS_BUTTON_TITLE": "Upscayl中 ⏳"
     },
     "MORE_OPTIONS_DRAWER": {
@@ -273,7 +276,7 @@
     "GET_STARTED_BUTTON_TITLE": "始める",
     "SETTINGS_NOTE": "これらの設定は後でいつでも変更できます。",
     "STEP_1": {
-      "TITLE": "Upscaylへようこそ 🎉",
+      "TITLE": "图锐高清工作台へようこそ 🎉",
       "DESCRIPTION": "いくつかの簡単なステップで始めましょう。"
     },
     "STEP_2": {
@@ -281,7 +284,7 @@
       "DESCRIPTION": "初期設定を構成します。"
     },
     "STEP_3": {
-      "TITLE": "Upscaylの使い方 🚀",
+      "TITLE": "图锐高清工作台の使い方 🚀",
       "DESCRIPTION": "新機能について学ぶための短いビデオをご覧ください。"
     },
     "STEP_4": {
