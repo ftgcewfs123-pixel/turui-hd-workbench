@@ -67,6 +67,7 @@ jobs:
           CSC_IDENTITY_AUTO_DISCOVERY: false
         run: |
           npm install
+          npm run build
           npx electron-builder --win zip --publish never
 
       - name: Windows Defender scan
