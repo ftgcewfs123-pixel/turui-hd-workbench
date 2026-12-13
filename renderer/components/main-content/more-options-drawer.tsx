@@ -53,12 +53,14 @@ const MoreOptionsDrawer = ({
       onDoubleClick={(e) => {
         e.stopPropagation();
       }}
-      className={`fixed right-0 top-0 z-50 h-screen w-[28rem] bg-base-100 text-base-content shadow-xl shadow-base-300 transition-all duration-500 ${
-        openSidebar ? "right-0" : "-right-full translate-x-full"
+      className={`absolute right-3 top-14 z-40 flex max-h-[calc(100%-4.5rem)] w-80 flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white text-slate-800 shadow-xl transition-all duration-300 ${
+        openSidebar
+          ? "pointer-events-auto translate-y-0 opacity-100"
+          : "pointer-events-none -translate-y-2 opacity-0"
       }`}
     >
       <div
-        className={`group absolute right-[100%] top-1/2 z-50 flex cursor-pointer items-center gap-2 rounded-btn rounded-r-none bg-base-100 p-4 transition-all duration-500`}
+        className="pointer-events-auto absolute -top-12 right-0 z-50 flex h-10 w-10 cursor-pointer items-center justify-center rounded-xl border border-slate-200 bg-white text-slate-600 shadow-sm"
         onClick={() => {
           setOpenSidebar(!openSidebar);
         }}

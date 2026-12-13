@@ -1,5 +1,5 @@
 {
-  "TITLE": "阿普升图",
+  "TITLE": "图锐高清工作台",
   "INTRO": "阿普升图云隆重登场！",
   "HEADER": {
     "GITHUB_BUTTON_TITLE": "收藏我们的 GitHub 😁",
@@ -103,7 +103,10 @@
     }
   },
   "APP": {
-    "TITLE": "阿普升图",
+    "TITLE": "图锐高清工作台",
+    "STATUS": {
+      "READY": "就绪"
+    },
     "BATCH_MODE": {
       "TITLE": "批量升图",
       "DESCRIPTION": "一次性增强文件夹中的所有文件"
@@ -273,7 +276,7 @@
     "GET_STARTED_BUTTON_TITLE": "开始使用",
     "SETTINGS_NOTE": "你可以随时更改这些设置。",
     "STEP_1": {
-      "TITLE": "欢迎使用阿普升图 🎉",
+      "TITLE": "欢迎使用图锐高清工作台 🎉",
       "DESCRIPTION": "让我们通过几个快速步骤来开始吧。"
     },
     "STEP_2": {
@@ -281,7 +284,7 @@
       "DESCRIPTION": "配置你的初始设置。"
     },
     "STEP_3": {
-      "TITLE": "如何使用阿普升图？ 🚀",
+      "TITLE": "如何使用图锐高清工作台？ 🚀",
       "DESCRIPTION": "观看这个简短的视频，了解新功能。"
     },
     "STEP_4": {

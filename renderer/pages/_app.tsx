@@ -11,13 +11,19 @@ const MyApp = ({ Component, pageProps }: AppProps) => {
   return (
     <>
       <Head>
-        <title>Upscayl</title>
+        <title>图锐高清工作台</title>
+        <script
+          dangerouslySetInnerHTML={{
+            __html:
+              "try{if(!localStorage.getItem('theme')){localStorage.setItem('theme','light');}document.documentElement.setAttribute('data-theme', localStorage.getItem('theme')||'light');}catch(e){}",
+          }}
+        />
       </Head>
       <base href="./" />
 
       <Provider>
         <PostHogProviderWrapper>
-          <Component {...pageProps} data-theme="upscayl" />
+          <Component {...pageProps} data-theme="light" />
           <Toaster />
           <Tooltip
             className="z-[999] max-w-sm break-words !bg-secondary"

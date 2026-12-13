@@ -1,5 +1,6 @@
 import { newsAtom, showNewsModalAtom } from "@/atoms/news-atom";
 import { translationAtom } from "@/atoms/translations-atom";
+import { BRAND_NAME, UPSTREAM_VERSION } from "@/lib/brand";
 import { useAtomValue, useSetAtom } from "jotai";
 import React from "react";
 
@@ -9,35 +10,38 @@ function Footer() {
   const t = useAtomValue(translationAtom);
 
   return (
-    <div className="p-2 text-center text-xs text-base-content/50">
+    <div className="turui-footer">
       {news && !news?.data?.dontShow && (
         <button
-          className="badge badge-neutral mb-2"
+          className="mb-2 rounded-full bg-white/15 px-2 py-0.5 text-[11px] text-white"
           onClick={() => setShowNewsModal(true)}
         >
           {t("FOOTER.NEWS_TITLE")}
         </button>
       )}
-      <p>
-        {t("FOOTER.COPYRIGHT")} {new Date().getFullYear()} -{" "}
+      <p className="leading-relaxed">
+        {BRAND_NAME} · modified UI of Upscayl v{UPSTREAM_VERSION}
+      </p>
+      <p className="leading-relaxed">
+        {t("FOOTER.COPYRIGHT")} {new Date().getFullYear()}{" "}
         <a
-          className="font-bold"
+          className="font-semibold text-white underline-offset-2 hover:underline"
           href="https://github.com/upscayl/upscayl"
           target="_blank"
         >
-          {t("TITLE")}
+          Upscayl
         </a>
-      </p>
-      <p>
+        {" · "}
         {t("FOOTER.TITLE")}
         <a
           href="https://github.com/upscayl"
-          className="font-bold"
+          className="font-semibold text-white underline-offset-2 hover:underline"
           target="_blank"
         >
           {t("FOOTER.LINK_TITLE")}
         </a>
       </p>
+      <p className="mt-1 text-[10px] text-white/70">AGPL-3.0</p>
     </div>
   );
 }

@@ -15,12 +15,13 @@ const createMainWindow = () => {
 
   mainWindow = new BrowserWindow({
     icon: join(__dirname, "build", "icon.png"),
-    width: 1300,
-    height: 940,
-    minHeight: 500,
-    minWidth: 600,
+    title: "图锐高清工作台",
+    width: 1440,
+    height: 900,
+    minHeight: 640,
+    minWidth: 1100,
     show: false,
-    backgroundColor: "#171717",
+    backgroundColor: "#e7eef8",
     webPreferences: {
       nodeIntegration: true,
       nodeIntegrationInWorker: true,

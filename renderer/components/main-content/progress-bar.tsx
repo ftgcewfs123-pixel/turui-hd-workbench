@@ -50,8 +50,8 @@ function ProgressBar({
   // }, [progress]);
 
   return (
-    <div className="absolute z-50 flex h-full w-full flex-col items-center justify-center bg-base-300/50 backdrop-blur-lg">
-      <div className="flex flex-col items-center gap-2 rounded-btn bg-base-100/50 p-4 backdrop-blur-lg">
+    <div className="absolute z-50 flex h-full w-full flex-col items-center justify-center bg-slate-900/20 backdrop-blur-md">
+      <div className="flex flex-col items-center gap-2 rounded-2xl border border-white/70 bg-white/90 p-5 shadow-xl">
         <UpscaylSVGLogo className="spinner h-12 w-12" />
 
         <p className="rounded-full px-2 pb-2 font-bold">
