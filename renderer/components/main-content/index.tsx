@@ -267,7 +267,7 @@ const MainContent = ({
 
   return (
     <div
-      className="relative flex h-screen w-full flex-col items-center justify-center"
+      className="turui-main relative flex min-h-0 min-w-0 flex-col items-center justify-center p-4"
       onDrop={handleDrop}
       onDragOver={handleDragOver}
       onDragEnter={handleDragEnter}

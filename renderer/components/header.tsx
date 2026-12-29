@@ -1,32 +1,29 @@
 import { FEATURE_FLAGS } from "@common/feature-flags";
 import React from "react";
-import UpscaylSVGLogo from "@/components/icons/upscayl-logo-svg";
 import { useAtomValue } from "jotai";
 import { translationAtom } from "@/atoms/translations-atom";
+import { BRAND_NAME, BRAND_NAME_EN, UPSTREAM_VERSION } from "@/lib/brand";
 
 export default function Header({ version }: { version: string }) {
   const t = useAtomValue(translationAtom);
+  const shownVersion = version || UPSTREAM_VERSION;
 
   return (
-    <a
-      href="https://github.com/upscayl/upscayl"
-      target="_blank"
-      className={`outline-none focus-visible:ring-2`}
-      data-tooltip-id="tooltip"
-      data-tooltip-content={t("HEADER.GITHUB_BUTTON_TITLE")}
-    >
-      <div className="flex items-center gap-3 px-5 py-5">
-        <UpscaylSVGLogo className="inline-block h-14 w-14" />
-        <div className="flex flex-col justify-center">
-          <h1 className="text-3xl font-bold">
-            {t("TITLE")}{" "}
-            <span className="text-xs">
-              {version} {FEATURE_FLAGS.APP_STORE_BUILD && "Mac"}
-            </span>
-          </h1>
-          <p className="">{t("HEADER.DESCRIPTION")}</p>
-        </div>
+    <header className="turui-header">
+      <div className="min-w-0">
+        <h1 className="turui-title truncate text-[1.65rem] font-bold leading-tight tracking-tight">
+          {BRAND_NAME}
+        </h1>
+        <p className="turui-subtitle mt-1 text-sm">
+          {t("HEADER.DESCRIPTION")}
+          <span className="mx-2 text-slate-300">·</span>
+          <span className="text-slate-400">
+            {BRAND_NAME_EN} {shownVersion}
+            {FEATURE_FLAGS.APP_STORE_BUILD ? " Mac" : ""}
+          </span>
+        </p>
       </div>
-    </a>
+      <span className="turui-version-badge shrink-0">v{shownVersion}</span>
+    </header>
   );
 }

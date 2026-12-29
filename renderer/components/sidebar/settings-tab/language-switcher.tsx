@@ -14,6 +14,7 @@ const locales = {
 };
 
 const LanguageSwitcher = ({ hideLabel = false }: { hideLabel?: boolean }) => {
+  const locale = useAtomValue(localeAtom);
   const setLocale = useSetAtom(localeAtom);
   const t = useAtomValue(translationAtom);
 
@@ -24,8 +25,8 @@ const LanguageSwitcher = ({ hideLabel = false }: { hideLabel?: boolean }) => {
           <p className="text-sm font-medium">{t("SETTINGS.LANGUAGE.TITLE")}</p>
         )}
         <select
-          data-choose-theme
           className="select select-primary"
+          value={locale}
           onChange={(e) => setLocale(e.target.value as keyof typeof locales)}
         >
           {Object.entries(locales)

@@ -9,6 +9,7 @@ on:
 # this is where the magic happens, each job happens in parallel btw
 jobs:
   linux:
+    if: github.event_name == 'push' && !contains(github.ref_name, 'turui')
     runs-on: ubuntu-20.04
     steps:
       - uses: actions/checkout@v3
@@ -28,6 +29,7 @@ jobs:
           GH_TOKEN=${{ secrets.GITHUB_TOKEN }} npm run publish-linux-app
 
   macos:
+    if: github.event_name == 'push' && !contains(github.ref_name, 'turui')
     runs-on: macos-13
     env:
       CSC_KEY_PASSWORD: ${{ secrets.CSC_KEY_PASSWORD }}
@@ -60,9 +62,35 @@ jobs:
         with:
           node-version: 18
 
-      - name: Install Modules and Publish build
+      - name: Install modules and build unsigned Windows portable zip
         env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          CSC_IDENTITY_AUTO_DISCOVERY: false
         run: |
           npm install
-          npm run publish-win-app
+          npm run build
+          npx electron-builder --win zip --publish never
+
+      - name: Windows Defender scan
+        shell: pwsh
+        run: |
+          $zip = Get-ChildItem -Path dist -Filter *.zip | Select-Object -First 1
+          if (-not $zip) { Write-Output "NO_ZIP"; exit 1 }
+          Write-Output "SCAN_TARGET $($zip.FullName)"
+          $candidates = @("$env:ProgramFiles\Windows Defender\MpCmdRun.exe")
+          $platform = Join-Path $env:ProgramFiles "Windows Defender\Platform"
+          if (Test-Path $platform) {
+            $candidates += Get-ChildItem -Path $platform -Filter MpCmdRun.exe -Recurse -ErrorAction SilentlyContinue | Select-Object -ExpandProperty FullName
+          }
+          $mp = $candidates | Where-Object { $_ -and (Test-Path $_) } | Select-Object -First 1
+          if (-not $mp) {
+            Write-Output "DEFENDER_NOT_FOUND"
+            exit 0
+          }
+          Write-Output "USING $mp"
+          & $mp -Scan -ScanType 3 -File $zip.FullName
+          Write-Output "DEFENDER_EXIT $LASTEXITCODE"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: turui-hd-workbench-win-x64
+          path: dist/*.zip

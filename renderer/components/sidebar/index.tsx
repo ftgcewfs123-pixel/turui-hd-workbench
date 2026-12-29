@@ -32,13 +32,14 @@ import UpscaylSteps from "./upscayl-tab/upscayl-steps";
 import SettingsTab from "./settings-tab";
 import Footer from "../footer";
 import { NewsModal } from "../news-modal";
-import Tabs from "../tabs";
 import Header from "../header";
-import { ChevronLeftIcon } from "lucide-react";
+import { ChevronLeftIcon, HomeIcon, SettingsIcon } from "lucide-react";
+import { BRAND_NAME } from "@/lib/brand";
 import { logAtom } from "@/atoms/log-atom";
 import { ELECTRON_COMMANDS } from "@common/electron-commands";
 import useUpscaylVersion from "../hooks/use-upscayl-version";
 import useTranslation from "../hooks/use-translation";
+import UpscaylSVGLogo from "@/components/icons/upscayl-logo-svg";
 import UpscaylLogo from "./upscayl-logo";
 import SidebarToggleButton from "./sidebar-button";
 
@@ -74,7 +75,6 @@ const Sidebar = ({
   const [gpuId, setGpuId] = useAtom(gpuIdAtom);
   const [saveImageAs, setSaveImageAs] = useAtom(saveImageAsAtom);
 
-  const [selectedTab, setSelectedTab] = useState(0);
   const [showCloudModal, setShowCloudModal] = useState(false);
 
   // ATOMIC STATES
@@ -82,6 +82,7 @@ const Sidebar = ({
   const outputPath = useAtomValue(savedOutputPathAtom);
   const [compression, setCompression] = useAtom(compressionAtom);
   const setProgress = useSetAtom(progressAtom);
+  const progress = useAtomValue(progressAtom);
   const [batchMode, setBatchMode] = useAtom(batchModeAtom);
   const logData = useAtomValue(logAtom);
   const [scale] = useAtom(scaleAtom);
@@ -188,21 +189,28 @@ const Sidebar = ({
     }
   };
 
+  const selectedLabel = batchMode ? batchFolderPath : imagePath;
+  const selectedName = selectedLabel
+    ? selectedLabel.split(/[/\\]/).pop()
+    : "";
+  const statusText =
+    progress && progress.length > 0 ? progress : t("APP.STATUS.READY");
+
   return (
     <>
-      {/* TOP LOGO WHEN SIDEBAR IS HIDDEN */}
-      {!showSidebar && <UpscaylLogo />}
+      <div className="turui-overlay-slot">
+        {!showSidebar && <UpscaylLogo />}
+        <SidebarToggleButton
+          showSidebar={showSidebar}
+          setShowSidebar={setShowSidebar}
+        />
+      </div>
 
-      <SidebarToggleButton
-        showSidebar={showSidebar}
-        setShowSidebar={setShowSidebar}
-      />
-
-      <div
-        className={`relative flex h-screen min-w-[350px] max-w-[350px] flex-col bg-base-100 ${showSidebar ? "" : "hidden"}`}
+      <aside
+        className={`turui-sidebar ${showSidebar ? "" : "hidden"}`}
       >
         <button
-          className="absolute -right-0 top-1/2 z-50 -translate-y-1/2 translate-x-1/2 rounded-full bg-base-100 p-4"
+          className="turui-collapse"
           onClick={() => setShowSidebar((prev) => !prev)}
         >
           <ChevronLeftIcon />
@@ -212,13 +220,30 @@ const Sidebar = ({
           <div className="mac-titlebar pt-8"></div>
         )}
 
-        <Header version={version} />
+        <div className="flex items-center gap-3 px-4 pb-2 pt-4">
+          <UpscaylSVGLogo className="h-11 w-11 shrink-0 rounded-xl shadow-sm" />
+          <div className="min-w-0">
+            <p className="truncate text-base font-semibold leading-tight">
+              {BRAND_NAME}
+            </p>
+            <p className="truncate text-xs text-white/70">{version}</p>
+          </div>
+        </div>
+
+        <div className="mx-3 mb-1 mt-2 flex flex-col gap-1">
+          <div className="turui-nav-item is-active">
+            <HomeIcon className="h-4 w-4" />
+            <span>{t("APP.TITLE")}</span>
+          </div>
+          <div className="turui-nav-item">
+            <SettingsIcon className="h-4 w-4" />
+            <span>{t("SETTINGS.TITLE")}</span>
+          </div>
+        </div>
 
         <NewsModal />
 
-        <Tabs selectedTab={selectedTab} setSelectedTab={setSelectedTab} />
-
-        {selectedTab === 0 && (
+        <div className="min-h-0 flex-1 overflow-hidden">
           <UpscaylSteps
             selectImageHandler={selectImageHandler}
             selectFolderHandler={selectFolderHandler}
@@ -232,25 +257,39 @@ const Sidebar = ({
             setGpuId={setGpuId}
             setSaveImageAs={setSaveImageAs}
           />
-        )}
-
-        {selectedTab === 1 && (
-          <SettingsTab
-            batchMode={batchMode}
-            compression={compression}
-            setCompression={setCompression}
-            gpuId={gpuId}
-            setGpuId={setGpuId}
-            saveImageAs={saveImageAs}
-            setSaveImageAs={setSaveImageAs}
-            logData={logData}
-            show={showCloudModal}
-            setShow={setShowCloudModal}
-            setDontShowCloudModal={setDontShowCloudModal}
-          />
-        )}
+        </div>
         <Footer />
-      </div>
+      </aside>
+
+      <Header version={version} />
+
+      <aside className="turui-settings">
+        <div className="turui-settings-title">{t("SETTINGS.TITLE")}</div>
+        <SettingsTab
+          batchMode={batchMode}
+          compression={compression}
+          setCompression={setCompression}
+          gpuId={gpuId}
+          setGpuId={setGpuId}
+          saveImageAs={saveImageAs}
+          setSaveImageAs={setSaveImageAs}
+          logData={logData}
+          show={showCloudModal}
+          setShow={setShowCloudModal}
+          setDontShowCloudModal={setDontShowCloudModal}
+        />
+      </aside>
+
+      <footer className="turui-status">
+        <span
+          className={`turui-status-dot ${progress && progress.length > 0 ? "is-busy" : "is-ready"}`}
+        />
+        <span className="truncate">{statusText}</span>
+        {selectedName ? (
+          <span className="truncate text-slate-400">· {selectedName}</span>
+        ) : null}
+        <span className="ml-auto shrink-0 text-slate-400">{version}</span>
+      </footer>
     </>
   );
 };

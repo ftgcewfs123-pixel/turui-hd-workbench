@@ -103,10 +103,6 @@ function SettingsTab({
     }
   };
 
-  const upscaylVersion = navigator?.userAgent?.match(
-    /Upscayl\/([\d\.]+\d+)/,
-  )[1];
-
   function disableScrolling() {
     if (timeoutId !== null) {
       clearTimeout(timeoutId);
@@ -130,7 +126,7 @@ function SettingsTab({
   return (
     <div
       className={cn(
-        "animate-step-in animate z-50 flex h-screen flex-col gap-7 overflow-y-auto overflow-x-hidden p-5",
+        "animate-step-in animate z-50 flex min-h-0 flex-1 flex-col gap-6 overflow-y-auto overflow-x-hidden p-4",
         enableScrollbar ? "" : "hide-scrollbar",
       )}
       onScroll={() => {

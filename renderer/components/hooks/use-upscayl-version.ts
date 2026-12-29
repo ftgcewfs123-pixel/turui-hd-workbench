@@ -5,7 +5,7 @@ const useUpscaylVersion = () => {
 
   useEffect(() => {
     const upscaylVersion = navigator?.userAgent?.match(
-      /Upscayl\/([\d\.]+\d+)/,
+      /(?:Upscayl|TuRui HD Workbench)\/([\d.]+)/,
     )?.[1];
     setVersion(upscaylVersion);
   }, []);

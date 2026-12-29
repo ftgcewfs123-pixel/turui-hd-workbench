@@ -1,0 +1,25 @@
+图锐高清工作台 (TuRui HD Workbench)
+=====================================
+
+This program is a modified version of Upscayl.
+
+Upstream project: Upscayl
+Upstream version: v2.15.0
+Upstream tag: https://github.com/upscayl/upscayl/releases/tag/v2.15.0
+Upstream commit: 4f39acfc6f88260d105920a64deff8431d5e1544
+
+The v2.15.0 tag is a lightweight tag pointing at that commit
+("Add LanguageSwitcher component to OnboardingDialog and update its visibility logic").
+
+What changed in this modified version:
+- Visual appearance, colors, layout, displayed name, and application icon only.
+- No change to the upscaling algorithm, AI models, GPU/CPU image-processing logic,
+  or IPC/backend behavior.
+
+Copyright remains with the original Upscayl authors and contributors.
+This modified version is distributed under the GNU Affero General Public License
+v3.0 (see the LICENSE file). The original Upscayl README, license notices, and
+third-party model licenses (including Real-ESRGAN_LICENSE.txt) are retained.
+
+Source for this modified version:
+https://github.com/ftgcewfs123-pixel/turui-hd-workbench
