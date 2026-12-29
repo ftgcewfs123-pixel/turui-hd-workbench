@@ -76,10 +76,10 @@
       "DESCRIPTION": "Si está habilitado, Upscayl recopilará datos de uso anónimos para mejorar la interfaz y las características de la aplicación."
     },
     "THEME": {
-      "TITLE": "TEMA DE UPSCAYL"
+      "TITLE": "TEMA"
     },
     "LANGUAGE": {
-      "TITLE": "IDIOMA DE UPSCAYL"
+      "TITLE": "IDIOMA"
     },
     "CUSTOM_TILE_SIZE": {
       "TITLE": "TAMAÑO DE MOSAICO PERSONALIZADO",

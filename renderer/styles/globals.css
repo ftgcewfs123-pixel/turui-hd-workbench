@@ -434,14 +434,23 @@ html:not([data-theme="light"]) .turui-subtitle {
   color: oklch(var(--bc));
 }
 
-.turui-header-link {
-  border-radius: 0.7rem;
+.turui-version-badge {
+  border-radius: 999px;
   border: 1px solid #d6e0ec;
-  background: #ffffff;
-  padding: 0.45rem 0.8rem;
+  background: #f8fafc;
+  padding: 0.28rem 0.7rem;
   font-size: 0.75rem;
   font-weight: 600;
-  color: #334155;
+  letter-spacing: 0.02em;
+  color: #64748b;
+  pointer-events: none;
+  user-select: none;
+}
+
+html:not([data-theme="light"]) .turui-version-badge {
+  border-color: oklch(var(--b3));
+  background: oklch(var(--b1));
+  color: oklch(var(--bc));
 }
 
 .turui-main {

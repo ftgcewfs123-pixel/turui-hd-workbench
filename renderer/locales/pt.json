@@ -76,10 +76,10 @@
       "DESCRIPTION": "Se ativado, o Upscayl irá recolher dados anónimos de utilização para melhorar a interface e as funcionalidades da aplicação."
     },
     "THEME": {
-      "TITLE": "TEMA UPSCAYL"
+      "TITLE": "TEMA"
     },
     "LANGUAGE": {
-      "TITLE": "IDIOMA UPSCAYL"
+      "TITLE": "IDIOMA"
     },
     "CUSTOM_TILE_SIZE": {
       "TITLE": "TAMANHO DE BLOCO PERSONALIZADO",

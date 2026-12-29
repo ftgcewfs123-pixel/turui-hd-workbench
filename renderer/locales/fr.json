@@ -76,10 +76,10 @@
       "DESCRIPTION": "Si activé, Upscayl collectera des données d'utilisation anonymes pour améliorer l'interface et les fonctionnalités de l'application."
     },
     "THEME": {
-      "TITLE": "THÈME UPSCAYL"
+      "TITLE": "THÈME"
     },
     "LANGUAGE": {
-      "TITLE": "LANGUE UPSCAYL"
+      "TITLE": "LANGUE"
     },
     "CUSTOM_TILE_SIZE": {
       "TITLE": "TAILLE DE TUILE PERSONNALISÉE",

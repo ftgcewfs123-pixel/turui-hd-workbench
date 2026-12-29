@@ -76,10 +76,10 @@
       "DESCRIPTION": "有効にすると、Upscaylは匿名の使用データを収集して、アプリケーションのインターフェースと機能を改善します。"
     },
     "THEME": {
-      "TITLE": "UPSCAYLテーマ"
+      "TITLE": "テーマ"
     },
     "LANGUAGE": {
-      "TITLE": "UPSCAYLの言語"
+      "TITLE": "言語"
     },
     "CUSTOM_TILE_SIZE": {
       "TITLE": "カスタムタイルサイズ",

@@ -76,10 +76,10 @@
       "DESCRIPTION": "启用后，阿普升图将收集匿名使用数据以改进应用程序界面和功能。"
     },
     "THEME": {
-      "TITLE": "阿普升图主题"
+      "TITLE": "主题"
     },
     "LANGUAGE": {
-      "TITLE": "阿普升图语言"
+      "TITLE": "语言"
     },
     "CUSTOM_TILE_SIZE": {
       "TITLE": "自定义图块大小",
