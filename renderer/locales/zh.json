@@ -60,7 +60,7 @@
       "DESCRIPTION": "启用后，阿普升图将重新处理图片，不直接加载之前的结果。"
     },
     "RESET_SETTINGS": {
-      "BUTTON_TITLE": "重置阿普升图",
+      "BUTTON_TITLE": "重置",
       "ALERT": "阿普升图已被重置，请重新启动应用程序。"
     },
     "SAVE_OUTPUT_FOLDER": {
@@ -68,11 +68,11 @@
       "DESCRIPTION": "启用后，输出文件夹将在会话之间被记住。"
     },
     "AUTO_UPDATE": {
-      "TITLE": "自动更新阿普升图",
+      "TITLE": "自动更新",
       "DESCRIPTION": "启用后，应用程序将检查新更新并通知你。"
     },
     "ENABLE_CONTRIBUTION": {
-      "TITLE": "帮助改进阿普升图",
+      "TITLE": "帮助改进",
       "DESCRIPTION": "启用后，阿普升图将收集匿名使用数据以改进应用程序界面和功能。"
     },
     "THEME": {
