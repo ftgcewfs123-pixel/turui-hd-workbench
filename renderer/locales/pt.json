@@ -13,7 +13,9 @@
   },
   "SETTINGS": {
     "TITLE": "Configurações",
-    "CHANGE_LANGUAGE": { "TITLE": "Alterar idioma" },
+    "CHANGE_LANGUAGE": {
+      "TITLE": "Alterar idioma"
+    },
     "IMAGE_COMPRESSION": {
       "TITLE": "Compressão de imagem",
       "DESCRIPTION": "A compressão PNG não tem perdas, pelo que pode não reduzir significativamente o tamanho do ficheiro sendo que valores de compressão mais elevados podem afetar o desempenho. A compressão JPG e WebP apresenta perdas."
@@ -291,6 +293,37 @@
     "STEP_4": {
       "TITLE": "Está tudo pronto! 🎉",
       "DESCRIPTION": "Está pronto para começar a aumentar a escala de imagens com o Upscayl!"
+    }
+  },
+  "LICENSE": {
+    "NAV": "Activate",
+    "TITLE": "Activate 图锐高清工作台",
+    "DESCRIPTION": "Copy the machine code, send it to the owner, then paste the activation code you receive. Activation stays on this computer and does not use a network check.",
+    "STATUS_LABEL": "Status",
+    "STATUS": {
+      "UNKNOWN": "Checking…",
+      "NOT_ACTIVATED": "Not activated",
+      "ACTIVATED": "Activated",
+      "EXPIRED": "Expired",
+      "INVALID": "Invalid",
+      "CLOCK": "System clock moved backwards — re-check required"
+    },
+    "EXPIRES_ON": "Expires {date}",
+    "DAYS_LEFT": "{days} days left",
+    "MACHINE_CODE": "Machine code",
+    "COPY": "Copy",
+    "COPIED": "Copied",
+    "COPY_FAILED": "Could not copy",
+    "COPY_REQUEST": "Copy activation request (includes hardware hashes)",
+    "ACTIVATION_CODE": "Activation code",
+    "ACTIVATION_PLACEHOLDER": "Paste the activation code here",
+    "ACTIVATE": "Activate",
+    "ACTIVATING": "Activating…",
+    "ERROR": {
+      "INVALID": "The activation code is invalid.",
+      "EXPIRED": "This activation code has expired.",
+      "WRONG_MACHINE": "This activation code is for a different machine.",
+      "CLOCK": "The system clock moved backwards. Correct the clock and try again."
     }
   }
 }

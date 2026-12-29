@@ -12,9 +12,14 @@ The v2.15.0 tag is a lightweight tag pointing at that commit
 ("Add LanguageSwitcher component to OnboardingDialog and update its visibility logic").
 
 What changed in this modified version:
-- Visual appearance, colors, layout, displayed name, and application icon only.
-- No change to the upscaling algorithm, AI models, GPU/CPU image-processing logic,
-  or IPC/backend behavior.
+- Visual appearance, colors, layout, displayed name, and application icon.
+- Offline activation (Phase A): a machine code and a locally verified Ed25519
+  activation token. Upscale start is gated in the UI and at the IPC entry.
+- No change to the upscaling algorithm, AI models, or GPU/CPU image-processing
+  logic.
+
+Licensing source lives in this repository. The activation private key is not
+included.
 
 Copyright remains with the original Upscayl authors and contributors.
 This modified version is distributed under the GNU Affero General Public License

@@ -28,6 +28,9 @@ const ELECTRON_COMMANDS = {
   PASTE_IMAGE: "Paste Image from clipboard",
   PASTE_IMAGE_SAVE_SUCCESS: "Clipboard Image saved successfully",
   PASTE_IMAGE_SAVE_ERROR: "Clipboard Image save failed",
+  LICENSE_GET_STATUS: "Get license status",
+  LICENSE_ACTIVATE: "Activate license",
+  LICENSE_REQUIRED: "License required",
 } as const;
 
 export { ELECTRON_COMMANDS };

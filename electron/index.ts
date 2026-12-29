@@ -21,6 +21,12 @@ import { FEATURE_FLAGS } from "../common/feature-flags";
 import settings from "electron-settings";
 import pasteImage from "./commands/paste-image";
 import path from "path";
+import { getMainWindow } from "./main-window";
+import {
+  activateLicense,
+  getLicenseStatus,
+  isLicenseAllowed,
+} from "./license/service";
 
 // INITIALIZATION
 log.initialize({ preload: true });
@@ -96,11 +102,36 @@ ipcMain.handle(
   customModelsSelect,
 );
 
-ipcMain.on(ELECTRON_COMMANDS.UPSCAYL, imageUpscayl);
+async function rejectIfUnlicensed(): Promise<boolean> {
+  if (await isLicenseAllowed()) return false;
+  const mainWindow = getMainWindow();
+  mainWindow?.webContents.send(ELECTRON_COMMANDS.LICENSE_REQUIRED);
+  logit("License required: upscale IPC blocked");
+  return true;
+}
 
-ipcMain.on(ELECTRON_COMMANDS.FOLDER_UPSCAYL, batchUpscayl);
+ipcMain.on(ELECTRON_COMMANDS.UPSCAYL, async (event, payload) => {
+  if (await rejectIfUnlicensed()) return;
+  return imageUpscayl(event, payload);
+});
 
-ipcMain.on(ELECTRON_COMMANDS.DOUBLE_UPSCAYL, doubleUpscayl);
+ipcMain.on(ELECTRON_COMMANDS.FOLDER_UPSCAYL, async (event, payload) => {
+  if (await rejectIfUnlicensed()) return;
+  return batchUpscayl(event, payload);
+});
+
+ipcMain.on(ELECTRON_COMMANDS.DOUBLE_UPSCAYL, async (event, payload) => {
+  if (await rejectIfUnlicensed()) return;
+  return doubleUpscayl(event, payload);
+});
+
+ipcMain.handle(ELECTRON_COMMANDS.LICENSE_GET_STATUS, async () => {
+  return getLicenseStatus();
+});
+
+ipcMain.handle(ELECTRON_COMMANDS.LICENSE_ACTIVATE, async (_event, token) => {
+  return activateLicense(String(token ?? ""));
+});
 
 ipcMain.on(ELECTRON_COMMANDS.PASTE_IMAGE, pasteImage);
 

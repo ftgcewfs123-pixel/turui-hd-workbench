@@ -5,7 +5,18 @@ This repository is a **modified version** of [Upscayl](https://github.com/upscay
 - Upstream tag: [`v2.15.0`](https://github.com/upscayl/upscayl/releases/tag/v2.15.0)
 - Upstream commit: `4f39acfc6f88260d105920a64deff8431d5e1544`
 - License: GNU Affero General Public License v3.0 (see `LICENSE` and `NOTICE`)
-- Modification scope: UI presentation only (layout, colors, type, icons, and the displayed name). The upscaling engine, models, and backend behavior are unchanged from that commit.
+- Modification scope: UI presentation (layout, colors, type, icons, and the displayed name) plus an optional offline activation gate. The upscaling engine, models, and image-processing paths are unchanged from that commit.
+
+## Offline activation (Phase A)
+
+This build can require a locally stored, Ed25519-signed activation code before **starting** an upscale. Users can still open the app, browse, and select images without a code.
+
+- The app shows a machine code derived from local hardware identifiers (Windows: CPU, baseboard, first disk, with MachineGuid fallback). Only hashes are stored or displayed.
+- The owner issues a signed token offline. The app embeds **only** the public key. There is no license server, login, payment, or online check in this phase.
+- When the machine is not activated or the code is expired, clicking Upscale opens the activation dialog instead of starting work.
+- Source for the licensing module is in this repository (`common/license/`, `electron/license/`, `tools/license-issuer/`). The issuer private key is not published here.
+
+See `NOTICE` and `tools/license-issuer/README.md`.
 
 The original Upscayl README follows.
 

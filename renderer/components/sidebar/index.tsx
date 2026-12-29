@@ -1,5 +1,5 @@
 "use client";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useAtom, useAtomValue, useSetAtom } from "jotai";
 import {
   batchModeAtom,
@@ -33,7 +33,7 @@ import SettingsTab from "./settings-tab";
 import Footer from "../footer";
 import { NewsModal } from "../news-modal";
 import Header from "../header";
-import { ChevronLeftIcon, HomeIcon, SettingsIcon } from "lucide-react";
+import { ChevronLeftIcon, HomeIcon, KeyRoundIcon, SettingsIcon } from "lucide-react";
 import { BRAND_NAME } from "@/lib/brand";
 import { logAtom } from "@/atoms/log-atom";
 import { ELECTRON_COMMANDS } from "@common/electron-commands";
@@ -42,6 +42,11 @@ import useTranslation from "../hooks/use-translation";
 import UpscaylSVGLogo from "@/components/icons/upscayl-logo-svg";
 import UpscaylLogo from "./upscayl-logo";
 import SidebarToggleButton from "./sidebar-button";
+import {
+  licenseDialogOpenAtom,
+  licenseStatusAtom,
+} from "@/atoms/license-atom";
+import { statusLabel } from "@/components/license/activation-dialog";
 
 const Sidebar = ({
   setUpscaledImagePath,
@@ -94,8 +99,34 @@ const Sidebar = ({
   const [showSidebar, setShowSidebar] = useAtom(showSidebarAtom);
   const setUserStats = useSetAtom(userStatsAtom);
   const ttaMode = useAtomValue(ttaModeAtom);
+  const [licenseStatus, setLicenseStatus] = useAtom(licenseStatusAtom);
+  const setLicenseDialogOpen = useSetAtom(licenseDialogOpenAtom);
+
+  const refreshLicense = async () => {
+    const status = await window.electron.invoke(
+      ELECTRON_COMMANDS.LICENSE_GET_STATUS,
+    );
+    setLicenseStatus(status);
+    return status;
+  };
+
+  useEffect(() => {
+    refreshLicense().catch(() => undefined);
+  }, []);
 
   const upscaylHandler = async () => {
+    const status = await refreshLicense();
+    if (!status?.allowed) {
+      setLicenseDialogOpen(true);
+      logit("🔒 Upscale blocked: license required");
+      return;
+    }
+    if (!outputPath) {
+      toast({
+        description: t("APP.SCALE_SELECTION.NO_OUTPUT_FOLDER_ALERT"),
+      });
+      return;
+    }
     logit("🔄 Resetting Upscaled Image Path");
     setUpscaledImagePath("");
     setUpscaledBatchFolderPath("");
@@ -239,6 +270,17 @@ const Sidebar = ({
             <SettingsIcon className="h-4 w-4" />
             <span>{t("SETTINGS.TITLE")}</span>
           </div>
+          <button
+            type="button"
+            className="turui-nav-item w-full text-left"
+            onClick={() => setLicenseDialogOpen(true)}
+          >
+            <KeyRoundIcon className="h-4 w-4" />
+            <span>{t("LICENSE.NAV")}</span>
+            <span className="ml-auto truncate text-[11px] font-medium text-white/70">
+              {statusLabel(t, licenseStatus)}
+            </span>
+          </button>
         </div>
 
         <NewsModal />
@@ -288,7 +330,14 @@ const Sidebar = ({
         {selectedName ? (
           <span className="truncate text-slate-400">· {selectedName}</span>
         ) : null}
-        <span className="ml-auto shrink-0 text-slate-400">{version}</span>
+        <button
+          type="button"
+          className="ml-auto shrink-0 text-slate-500 underline-offset-2 hover:underline"
+          onClick={() => setLicenseDialogOpen(true)}
+        >
+          {statusLabel(t, licenseStatus)}
+        </button>
+        <span className="shrink-0 text-slate-400">{version}</span>
       </footer>
     </>
   );

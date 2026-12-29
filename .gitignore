@@ -23,6 +23,11 @@ out/
 # misc
 .DS_Store
 *.pem
+*.key
+license-private*
+**/license-private*
+tools/license-issuer/*.pem
+tools/license-issuer/keys/
 
 # debug
 npm-debug.log*

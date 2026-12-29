@@ -254,16 +254,10 @@ function UpscaylSteps({
         )}
         <button
           className="btn btn-secondary"
-          onClick={
-            progress.length > 0 || !outputPath
-              ? () =>
-                  toast({
-                    description: t(
-                      "APP.SCALE_SELECTION.NO_OUTPUT_FOLDER_ALERT",
-                    ),
-                  })
-              : upscaylHandler
-          }
+          onClick={() => {
+            if (progress.length > 0) return;
+            upscaylHandler();
+          }}
         >
           {progress.length > 0
             ? t("APP.SCALE_SELECTION.IN_PROGRESS_BUTTON_TITLE")

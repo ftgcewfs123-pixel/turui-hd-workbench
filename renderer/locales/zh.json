@@ -291,5 +291,36 @@
       "TITLE": "一切准备就绪！ 🎉",
       "DESCRIPTION": "你已经准备好使用阿普升图来增强图片了！"
     }
+  },
+  "LICENSE": {
+    "NAV": "激活",
+    "TITLE": "激活图锐高清工作台",
+    "DESCRIPTION": "复制机器码发给软件所有者，再把收到的激活码粘贴到下方。激活信息只保存在本机，当前版本不会联网校验。",
+    "STATUS_LABEL": "状态",
+    "STATUS": {
+      "UNKNOWN": "正在检查…",
+      "NOT_ACTIVATED": "未激活",
+      "ACTIVATED": "已激活",
+      "EXPIRED": "已过期",
+      "INVALID": "无效",
+      "CLOCK": "系统时间回拨，需要重新校验"
+    },
+    "EXPIRES_ON": "到期时间 {date}",
+    "DAYS_LEFT": "剩余 {days} 天",
+    "MACHINE_CODE": "机器码",
+    "COPY": "复制",
+    "COPIED": "已复制",
+    "COPY_FAILED": "复制失败",
+    "COPY_REQUEST": "复制激活申请（含硬件摘要，便于更换一块硬件后仍可使用）",
+    "ACTIVATION_CODE": "激活码",
+    "ACTIVATION_PLACEHOLDER": "在此粘贴激活码",
+    "ACTIVATE": "激活",
+    "ACTIVATING": "正在激活…",
+    "ERROR": {
+      "INVALID": "激活码无效。",
+      "EXPIRED": "激活码已过期。",
+      "WRONG_MACHINE": "此激活码不属于这台机器。",
+      "CLOCK": "检测到系统时间回拨，请校正时间后重试。"
+    }
   }
 }
