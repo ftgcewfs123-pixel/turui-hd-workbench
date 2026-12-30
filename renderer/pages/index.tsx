@@ -24,6 +24,8 @@ import { ImageFormat, VALID_IMAGE_FORMATS } from "@/lib/valid-formats";
 import { initCustomModels } from "@/components/hooks/use-custom-models";
 import { OnboardingDialog } from "@/components/main-content/onboarding-dialog";
 import useSystemInfo from "@/components/hooks/use-system-info";
+import ActivationDialog from "@/components/license/activation-dialog";
+import { licenseDialogOpenAtom, licenseStatusAtom } from "@/atoms/license-atom";
 
 const Home = () => {
   const t = useAtomValue(translationAtom);
@@ -50,6 +52,8 @@ const Home = () => {
   const [doubleUpscaylCounter, setDoubleUpscaylCounter] = useState(0);
   const setModelIds = useSetAtom(customModelIdsAtom);
   const setUserStats = useSetAtom(userStatsAtom);
+  const setLicenseDialogOpen = useSetAtom(licenseDialogOpenAtom);
+  const setLicenseStatus = useSetAtom(licenseStatusAtom);
 
   const selectImageHandler = async () => {
     resetImagePaths();
@@ -167,8 +171,20 @@ const Home = () => {
       }
     };
     // LOG
+    if (!window.electron?.on) {
+      logit("🚫 Electron bridge unavailable");
+      return;
+    }
     window.electron.on(ELECTRON_COMMANDS.LOG, (_, data: string) => {
       logit(`🎒 BACKEND REPORTED: `, data);
+    });
+    window.electron.on(ELECTRON_COMMANDS.LICENSE_REQUIRED, () => {
+      setProgress("");
+      setLicenseDialogOpen(true);
+      window.electron
+        .invoke(ELECTRON_COMMANDS.LICENSE_GET_STATUS)
+        .then((status) => setLicenseStatus(status))
+        .catch(() => undefined);
     });
     // SCALING AND CONVERTING
     window.electron.on(
@@ -347,6 +363,7 @@ const Home = () => {
         setDimensions={setDimensions}
       />
       <OnboardingDialog />
+      <ActivationDialog />
     </div>
   );
 };

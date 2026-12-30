@@ -49,8 +49,8 @@ const getNestedTranslation = (
     return currentObj && currentObj[part];
   }, obj);
 
-  // Return the found translation or the original key if not found
-  return result || key;
+  // Return the found translation or an empty string if not found
+  return result || "";
 };
 
 // Atom to store the current locale
@@ -64,7 +64,9 @@ export const translationAtom = atom((get) => {
     key: NestedKeyOf<Translations>,
     params: Record<string, string> = {},
   ): string => {
-    const template = getNestedTranslation(translations[locale], key);
+    const localized = getNestedTranslation(translations[locale], key);
+    const template =
+      localized || getNestedTranslation(en, key) || (key as string);
 
     // Replace placeholders with parameters, e.g., {name} => John
     return Object.keys(params).reduce(

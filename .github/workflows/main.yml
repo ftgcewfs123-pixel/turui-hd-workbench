@@ -62,13 +62,39 @@ jobs:
         with:
           node-version: 18
 
+      - name: Probe Windows hardware identifiers
+        shell: pwsh
+        run: |
+          $cpu = (Get-CimInstance -ClassName Win32_Processor | Select-Object -First 1).ProcessorId
+          $board = (Get-CimInstance -ClassName Win32_BaseBoard | Select-Object -First 1).SerialNumber
+          $disk = (Get-CimInstance -ClassName Win32_DiskDrive | Sort-Object Index | Select-Object -First 1).SerialNumber
+          $guid = (Get-ItemProperty -Path 'HKLM:\SOFTWARE\Microsoft\Cryptography' -Name MachineGuid).MachineGuid
+          function Usable([string]$v) {
+            if ([string]::IsNullOrWhiteSpace($v)) { return $false }
+            $u = $v.Trim().ToUpperInvariant()
+            if ($u -match 'TO BE FILLED BY O\.?E\.?M') { return $false }
+            if ($u -match '^0+$') { return $false }
+            return $true
+          }
+          Write-Output ("CIM_CPU_USABLE=" + (Usable $cpu))
+          Write-Output ("CIM_BOARD_USABLE=" + (Usable $board))
+          Write-Output ("CIM_DISK_USABLE=" + (Usable $disk))
+          Write-Output ("MACHINEGUID_USABLE=" + (Usable $guid))
+          Write-Output ("CIM_CPU_LEN=" + ($(if ($cpu) { $cpu.ToString().Length } else { 0 })))
+          Write-Output ("CIM_BOARD_LEN=" + ($(if ($board) { $board.ToString().Length } else { 0 })))
+          Write-Output ("CIM_DISK_LEN=" + ($(if ($disk) { $disk.ToString().Length } else { 0 })))
+
       - name: Install modules and build unsigned Windows portable zip
+        shell: bash
         env:
           CSC_IDENTITY_AUTO_DISCOVERY: false
         run: |
+          set -euo pipefail
           npm install
           npm run build
+          test -f renderer/out/index.html
           npx electron-builder --win zip --publish never
+          test -f dist/turui-hd-workbench-2.15.0-win.zip
 
       - name: Windows Defender scan
         shell: pwsh
@@ -94,3 +120,19 @@ jobs:
         with:
           name: turui-hd-workbench-win-x64
           path: dist/*.zip
+
+      - name: Launch packaged app and capture UI
+        shell: bash
+        run: |
+          set -euo pipefail
+          npm install --no-save playwright
+          rm -rf dist/win-unpacked
+          mkdir -p dist/win-unpacked
+          powershell.exe -NoProfile -NonInteractive -ExecutionPolicy Bypass -Command "Expand-Archive -Path dist/turui-hd-workbench-2.15.0-win.zip -DestinationPath dist/win-unpacked -Force"
+          node scripts/verify-windows-launch.js
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: turui-windows-launch-verify
+          path: dist/launch-verify/*
