@@ -298,7 +298,7 @@
     "DESCRIPTION": "复制机器码发给软件所有者，再把收到的激活码粘贴到下方。激活信息只保存在本机，当前版本不会联网校验。",
     "STATUS_LABEL": "状态",
     "STATUS": {
-      "UNKNOWN": "正在检查…",
+      "UNKNOWN": "检查中",
       "NOT_ACTIVATED": "未激活",
       "ACTIVATED": "已激活",
       "EXPIRED": "已过期",

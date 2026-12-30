@@ -47,6 +47,7 @@ import {
   licenseStatusAtom,
 } from "@/atoms/license-atom";
 import { statusLabel } from "@/components/license/activation-dialog";
+import { invokeLicenseStatus } from "@/lib/license-ipc";
 
 const Sidebar = ({
   setUpscaledImagePath,
@@ -103,10 +104,8 @@ const Sidebar = ({
   const setLicenseDialogOpen = useSetAtom(licenseDialogOpenAtom);
 
   const refreshLicense = async () => {
-    const status = await window.electron.invoke(
-      ELECTRON_COMMANDS.LICENSE_GET_STATUS,
-    );
-    setLicenseStatus(status);
+    const status = await invokeLicenseStatus();
+    if (status) setLicenseStatus(status);
     return status;
   };
 
@@ -247,7 +246,7 @@ const Sidebar = ({
           <ChevronLeftIcon />
         </button>
 
-        {window.electron.platform === "mac" && (
+        {window.electron?.platform === "mac" && (
           <div className="mac-titlebar pt-8"></div>
         )}
 

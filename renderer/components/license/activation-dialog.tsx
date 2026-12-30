@@ -13,12 +13,15 @@ import {
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import useTranslation from "@/components/hooks/use-translation";
-import { ELECTRON_COMMANDS } from "@common/electron-commands";
 import type { LicenseStatus } from "@common/license/types";
 import {
   licenseDialogOpenAtom,
   licenseStatusAtom,
 } from "@/atoms/license-atom";
+import {
+  invokeLicenseActivate,
+  invokeLicenseStatus,
+} from "@/lib/license-ipc";
 import { CopyIcon, KeyRoundIcon } from "lucide-react";
 
 function formatExpiry(expiresAt: number | null): string {
@@ -55,10 +58,8 @@ export default function ActivationDialog() {
   const [error, setError] = useState<string | null>(null);
 
   const refresh = async () => {
-    const next = (await window.electron.invoke(
-      ELECTRON_COMMANDS.LICENSE_GET_STATUS,
-    )) as LicenseStatus;
-    setStatus(next);
+    const next = await invokeLicenseStatus();
+    if (next) setStatus(next as LicenseStatus);
     return next;
   };
 
@@ -87,10 +88,11 @@ export default function ActivationDialog() {
     setBusy(true);
     setError(null);
     try {
-      const next = (await window.electron.invoke(
-        ELECTRON_COMMANDS.LICENSE_ACTIVATE,
-        token,
-      )) as LicenseStatus;
+      const next = await invokeLicenseActivate(token);
+      if (!next) {
+        setError(t("LICENSE.ERROR.INVALID"));
+        return;
+      }
       setStatus(next);
       if (!next.allowed) {
         if (next.reason === "wrong_machine") {

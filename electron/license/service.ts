@@ -1,7 +1,22 @@
+import log from "electron-log";
 import { daysLeft, verifyLicenseToken } from "../../common/license/token";
 import { LicenseStatus } from "../../common/license/types";
 import { getMachineIdentity } from "./hardware";
 import { readLicenseStore, touchLastSeen, writeLicenseStore } from "./store";
+
+const FALLBACK_STATUS: LicenseStatus = {
+  state: "not_activated",
+  allowed: false,
+  machineCode: "",
+  activationRequest: "",
+  components: ["", "", ""],
+  tier: null,
+  issuedAt: null,
+  expiresAt: null,
+  daysLeft: null,
+  tokenId: null,
+  reason: "unavailable",
+};
 
 function emptyStatus(
   machine: Awaited<ReturnType<typeof getMachineIdentity>>,
@@ -26,6 +41,16 @@ function emptyStatus(
 export async function getLicenseStatus(
   nowMs = Date.now(),
 ): Promise<LicenseStatus> {
+  try {
+    return await readLicenseStatus(nowMs);
+  } catch (error) {
+    log.error("License: status lookup failed", error);
+    return FALLBACK_STATUS;
+  }
+}
+
+async function readLicenseStatus(nowMs: number): Promise<LicenseStatus> {
+  log.info("License: reading status");
   const machine = await getMachineIdentity();
   const store = readLicenseStore();
 
@@ -71,6 +96,16 @@ export async function getLicenseStatus(
 }
 
 export async function activateLicense(token: string): Promise<LicenseStatus> {
+  try {
+    return await applyActivation(token);
+  } catch (error) {
+    log.error("License: activation failed", error);
+    return FALLBACK_STATUS;
+  }
+}
+
+async function applyActivation(token: string): Promise<LicenseStatus> {
+  log.info("License: activation requested");
   const machine = await getMachineIdentity();
   const store = readLicenseStore();
   const verified = verifyLicenseToken(token, {

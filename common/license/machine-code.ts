@@ -52,7 +52,8 @@ export function encodeBase32(bytes: Buffer): string {
   let value = 0;
   let output = "";
 
-  for (const byte of bytes) {
+  for (let i = 0; i < bytes.length; i++) {
+    const byte = bytes[i];
     value = (value << 8) | byte;
     bits += 8;
     while (bits >= 5) {

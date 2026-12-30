@@ -85,12 +85,16 @@ jobs:
           Write-Output ("CIM_DISK_LEN=" + ($(if ($disk) { $disk.ToString().Length } else { 0 })))
 
       - name: Install modules and build unsigned Windows portable zip
+        shell: bash
         env:
           CSC_IDENTITY_AUTO_DISCOVERY: false
         run: |
+          set -euo pipefail
           npm install
           npm run build
+          test -f renderer/out/index.html
           npx electron-builder --win zip --publish never
+          test -f dist/turui-hd-workbench-2.15.0-win.zip
 
       - name: Windows Defender scan
         shell: pwsh
@@ -116,3 +120,20 @@ jobs:
         with:
           name: turui-hd-workbench-win-x64
           path: dist/*.zip
+
+      - name: Launch packaged app and capture UI
+        shell: bash
+        run: |
+          set -euo pipefail
+          npm install --no-save playwright
+          npx playwright install chromium
+          rm -rf dist/win-unpacked
+          mkdir -p dist/win-unpacked
+          powershell.exe -NoProfile -NonInteractive -ExecutionPolicy Bypass -Command "Expand-Archive -Path dist/turui-hd-workbench-2.15.0-win.zip -DestinationPath dist/win-unpacked -Force"
+          node scripts/verify-windows-launch.js
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: turui-windows-launch-verify
+          path: dist/launch-verify/*

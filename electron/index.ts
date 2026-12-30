@@ -27,6 +27,7 @@ import {
   getLicenseStatus,
   isLicenseAllowed,
 } from "./license/service";
+import { getMachineIdentity } from "./license/hardware";
 
 // INITIALIZATION
 log.initialize({ preload: true });
@@ -53,6 +54,14 @@ app.on("ready", async () => {
   });
 
   createMainWindow();
+  log.info("License: prefetching machine identity in background");
+  void getMachineIdentity()
+    .then((identity) => {
+      log.info("License: machine identity ready", identity.machineCode);
+    })
+    .catch((error) => {
+      log.error("License: machine identity prefetch failed", error);
+    });
 
   log.info(
     "🆙 Upscayl version:",
@@ -126,11 +135,45 @@ ipcMain.on(ELECTRON_COMMANDS.DOUBLE_UPSCAYL, async (event, payload) => {
 });
 
 ipcMain.handle(ELECTRON_COMMANDS.LICENSE_GET_STATUS, async () => {
-  return getLicenseStatus();
+  try {
+    return await getLicenseStatus();
+  } catch (error) {
+    log.error("License: GET_STATUS IPC failed", error);
+    return {
+      state: "not_activated",
+      allowed: false,
+      machineCode: "",
+      activationRequest: "",
+      components: ["", "", ""],
+      tier: null,
+      issuedAt: null,
+      expiresAt: null,
+      daysLeft: null,
+      tokenId: null,
+      reason: "unavailable",
+    };
+  }
 });
 
 ipcMain.handle(ELECTRON_COMMANDS.LICENSE_ACTIVATE, async (_event, token) => {
-  return activateLicense(String(token ?? ""));
+  try {
+    return await activateLicense(String(token ?? ""));
+  } catch (error) {
+    log.error("License: ACTIVATE IPC failed", error);
+    return {
+      state: "invalid",
+      allowed: false,
+      machineCode: "",
+      activationRequest: "",
+      components: ["", "", ""],
+      tier: null,
+      issuedAt: null,
+      expiresAt: null,
+      daysLeft: null,
+      tokenId: null,
+      reason: "unavailable",
+    };
+  }
 });
 
 ipcMain.on(ELECTRON_COMMANDS.PASTE_IMAGE, pasteImage);

@@ -171,6 +171,10 @@ const Home = () => {
       }
     };
     // LOG
+    if (!window.electron?.on) {
+      logit("🚫 Electron bridge unavailable");
+      return;
+    }
     window.electron.on(ELECTRON_COMMANDS.LOG, (_, data: string) => {
       logit(`🎒 BACKEND REPORTED: `, data);
     });
