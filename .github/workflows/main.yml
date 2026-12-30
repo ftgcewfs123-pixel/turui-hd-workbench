@@ -126,7 +126,6 @@ jobs:
         run: |
           set -euo pipefail
           npm install --no-save playwright
-          npx playwright install chromium
           rm -rf dist/win-unpacked
           mkdir -p dist/win-unpacked
           powershell.exe -NoProfile -NonInteractive -ExecutionPolicy Bypass -Command "Expand-Archive -Path dist/turui-hd-workbench-2.15.0-win.zip -DestinationPath dist/win-unpacked -Force"

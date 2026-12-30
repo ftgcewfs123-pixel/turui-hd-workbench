@@ -1,49 +1,24 @@
 "use strict";
 
 /**
- * Launch the packaged Windows app, wait for the renderer, and capture a screenshot.
- * Used by the GitHub Actions windows job.
+ * Launch the packaged Windows app with Playwright Electron, wait for the
+ * renderer shell, and capture a screenshot plus main.log.
  */
 
 const { spawn } = require("child_process");
 const fs = require("fs");
-const http = require("http");
 const path = require("path");
-const { chromium } = require("playwright");
+const { _electron: electron } = require("playwright");
 
 const ROOT = path.resolve(__dirname, "..");
 const UNPACKED = path.join(ROOT, "dist", "win-unpacked");
 const OUT_DIR = path.join(ROOT, "dist", "launch-verify");
-const DEBUG_PORT = 9223;
 
 function findExe() {
   const entries = fs.readdirSync(UNPACKED);
   const exe = entries.find((name) => name.toLowerCase().endsWith(".exe"));
   if (!exe) throw new Error("No exe found in dist/win-unpacked");
   return path.join(UNPACKED, exe);
-}
-
-function waitForDebugPort(timeoutMs) {
-  const started = Date.now();
-  return new Promise((resolve, reject) => {
-    const tick = () => {
-      const req = http.get(
-        `http://127.0.0.1:${DEBUG_PORT}/json/version`,
-        (res) => {
-          res.resume();
-          resolve();
-        },
-      );
-      req.on("error", () => {
-        if (Date.now() - started > timeoutMs) {
-          reject(new Error("Timed out waiting for Electron debug port"));
-          return;
-        }
-        setTimeout(tick, 500);
-      });
-    };
-    tick();
-  });
 }
 
 function readMainLog() {
@@ -59,31 +34,26 @@ async function main() {
   const exe = findExe();
   console.log("LAUNCH_EXE", exe);
 
-  const child = spawn(
-    exe,
-    [`--remote-debugging-port=${DEBUG_PORT}`],
-    {
-      cwd: UNPACKED,
-      detached: false,
-      stdio: "ignore",
-    },
-  );
+  const app = await electron.launch({
+    executablePath: exe,
+    cwd: UNPACKED,
+    timeout: 45000,
+  });
 
   try {
-    await waitForDebugPort(30000);
-    const browser = await chromium.connectOverCDP(
-      `http://127.0.0.1:${DEBUG_PORT}`,
-    );
-    const context = browser.contexts()[0];
-    const page = context.pages()[0] || (await context.waitForEvent("page"));
-    await page.waitForTimeout(4000);
-
+    const page = await app.firstWindow({ timeout: 30000 });
+    await page.waitForSelector(".turui-sidebar, .turui-shell", {
+      timeout: 20000,
+    });
     const html = await page.content();
-    const hasSidebar = html.includes("turui-sidebar") || html.includes("turui-shell");
+    const hasSidebar =
+      html.includes("turui-sidebar") || html.includes("turui-shell");
     const hasBrand = html.includes("图锐高清工作台");
     const screenshotPath = path.join(OUT_DIR, "windows-launch.png");
-    await page.screenshot({ path: screenshotPath, fullWindow: true });
+    await page.screenshot({ path: screenshotPath });
 
+    // Give license prefetch a moment so main.log includes those lines.
+    await page.waitForTimeout(3000);
     const logText = readMainLog();
     fs.writeFileSync(path.join(OUT_DIR, "main.log.txt"), logText);
     fs.writeFileSync(
@@ -105,17 +75,13 @@ async function main() {
     console.log("HAS_SIDEBAR", hasSidebar);
     console.log("HAS_BRAND", hasBrand);
     console.log("MAIN_LOG_BYTES", logText.length);
+    console.log("TITLE", await page.title());
 
-    await browser.close().catch(() => undefined);
     if (!hasSidebar || !hasBrand) {
       throw new Error("Renderer DOM did not contain the workbench shell");
     }
   } finally {
-    try {
-      child.kill();
-    } catch {
-      // ignore
-    }
+    await app.close().catch(() => undefined);
     spawn("taskkill", ["/IM", path.basename(exe), "/F"], { stdio: "ignore" });
   }
 }
